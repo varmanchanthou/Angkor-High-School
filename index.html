@@ -2602,6 +2602,543 @@ select:focus{
 }
 
 </style>
+
+<style id="mobile-first-override">
+/* ============================================================
+   MOBILE-FIRST / PHONE OPTIMIZATION PATCH
+   Designed for 320px–768px touch screens
+   ============================================================ */
+:root{
+  --mobile-gutter:clamp(16px,5vw,30px);
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-right:env(safe-area-inset-right,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-left:env(safe-area-inset-left,0px);
+}
+html{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+.container{
+  width:min(100% - (var(--mobile-gutter) * 2),var(--max));
+}
+button,a,input,textarea,select{
+  touch-action:manipulation;
+}
+img,video,iframe{
+  max-width:100%;
+}
+.hero,
+.section,
+.map-section,
+.video-section,
+.footer{
+  overflow:hidden;
+}
+
+/* Header / safe areas */
+.site-header{
+  padding-top:max(12px,var(--safe-top));
+}
+.site-header.scrolled{
+  padding-top:max(8px,var(--safe-top));
+}
+.nav{
+  min-width:0;
+}
+.brand{
+  min-width:0;
+  flex:1 1 auto;
+}
+.brand-name{
+  min-width:0;
+}
+.brand-name strong{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.nav-actions{
+  flex:0 0 auto;
+}
+.menu-btn{
+  flex:0 0 44px;
+  min-width:44px;
+  min-height:44px;
+}
+
+/* Mobile menu: fit small phones and respect notches */
+.mobile-menu{
+  padding:
+    calc(88px + var(--safe-top))
+    max(var(--mobile-gutter),var(--safe-right))
+    calc(28px + var(--safe-bottom))
+    max(var(--mobile-gutter),var(--safe-left));
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+.mobile-menu a{
+  font-size:clamp(27px,9vw,42px);
+  line-height:1.15;
+  padding:14px 0;
+}
+.mobile-menu .lang-switch{
+  margin-top:24px;
+}
+
+/* Hero */
+.hero{
+  min-height:100svh;
+  min-height:100dvh;
+}
+.hero-content{
+  width:100%;
+  padding:
+    max(110px,calc(96px + var(--safe-top)))
+    0
+    calc(86px + var(--safe-bottom));
+}
+.hero h1{
+  font-size:clamp(42px,14vw,72px);
+  line-height:.98;
+  overflow-wrap:anywhere;
+}
+.hero-description{
+  max-width:42rem;
+  font-size:clamp(15px,4.3vw,18px);
+  line-height:1.6;
+}
+.hero-actions{
+  display:grid;
+  grid-template-columns:1fr;
+  width:100%;
+}
+.hero-actions .btn{
+  width:100%;
+  min-height:52px;
+}
+.hero-scroll{
+  bottom:calc(16px + var(--safe-bottom));
+}
+.hero-grid{
+  background-size:45px 45px;
+}
+.hero-media img{
+  object-position:center center;
+}
+
+/* General spacing */
+.section{
+  padding:clamp(64px,16vw,90px) 0;
+}
+.section-title{
+  font-size:clamp(40px,12vw,64px);
+  line-height:1;
+  overflow-wrap:anywhere;
+}
+.eyebrow{
+  font-size:10px;
+  letter-spacing:.14em;
+}
+.eyebrow::before{
+  width:28px;
+}
+
+/* Stats */
+.stats{
+  grid-template-columns:1fr 1fr;
+}
+.stat{
+  padding:28px 18px;
+  min-width:0;
+}
+.stat-number{
+  font-size:clamp(40px,12vw,62px);
+}
+.stat-label{
+  font-size:12px;
+  line-height:1.45;
+}
+
+/* Story */
+.story-grid,
+.heritage-layout,
+.contact-grid,
+.admission-grid,
+.newsletter-grid{
+  grid-template-columns:1fr;
+  gap:28px;
+}
+.story-image{
+  min-height:0;
+  aspect-ratio:4/3;
+}
+.story-card{
+  min-height:0;
+  padding:clamp(28px,7vw,42px);
+  gap:28px;
+}
+.story-card h3{
+  font-size:clamp(38px,11vw,58px);
+}
+
+/* Programs */
+.program-header,
+.gallery-head{
+  display:block;
+  margin-bottom:34px;
+}
+.program-intro,
+.gallery-head p{
+  margin-top:18px;
+}
+.program{
+  grid-template-columns:34px minmax(0,1fr) 42px;
+  gap:10px;
+  padding:22px 0;
+}
+.program h3{
+  font-size:clamp(22px,6.5vw,32px);
+  line-height:1.1;
+}
+.program p{
+  display:none;
+}
+.program-arrow{
+  width:42px;
+  height:42px;
+}
+
+/* Heritage */
+.heritage-layout{
+  gap:42px;
+}
+.temple-frame{
+  width:min(82vw,430px);
+  margin:0 auto;
+}
+.heritage h2{
+  font-size:clamp(42px,13vw,70px);
+}
+.heritage p{
+  font-size:15px;
+}
+.heritage-points{
+  grid-template-columns:1fr;
+  gap:12px;
+}
+.heritage-point{
+  padding:18px;
+}
+
+/* Gallery */
+.masonry{
+  columns:1;
+}
+.gallery-item{
+  margin-bottom:12px;
+}
+.gallery-caption{
+  opacity:1;
+  transform:none;
+  padding:16px;
+}
+.gallery-caption strong{
+  font-size:19px;
+}
+
+/* Video */
+.video-wrap{
+  aspect-ratio:16/10;
+  min-height:0;
+}
+.video-wrap video{
+  min-height:100%;
+}
+.play-button{
+  width:68px;
+  height:68px;
+  font-size:18px;
+}
+.video-label{
+  left:16px;
+  bottom:16px;
+  font-size:10px;
+}
+
+/* Faculty */
+.faculty-grid{
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.person-info{
+  padding:14px;
+}
+.person-info h3{
+  font-size:20px;
+}
+.person-info p{
+  font-size:11px;
+}
+
+/* Events */
+.event{
+  grid-template-columns:72px minmax(0,1fr);
+  gap:14px;
+  padding:22px 0;
+}
+.event-date strong{
+  font-size:30px;
+}
+.event h3{
+  font-size:21px;
+  line-height:1.2;
+}
+.event p{
+  font-size:12px;
+  margin-top:5px;
+}
+
+/* Map */
+.map-card{
+  min-height:0;
+  height:min(70svh,520px);
+  border-radius:12px;
+}
+.map-card iframe{
+  width:100%;
+  height:100%;
+  min-height:0;
+}
+.map-overlay{
+  left:12px;
+  right:12px;
+  bottom:12px;
+  padding:14px;
+  gap:12px;
+  align-items:flex-start;
+}
+.map-overlay strong{
+  font-size:17px;
+}
+.map-overlay .btn{
+  width:100%;
+}
+
+/* Newsletter */
+.newsletter-grid{
+  align-items:start;
+}
+.subscribe{
+  width:100%;
+}
+.subscribe input{
+  min-width:0;
+  font-size:16px; /* prevents iOS zoom */
+}
+.subscribe button{
+  flex:0 0 50px;
+}
+
+/* Contact */
+.contact-form{
+  grid-template-columns:1fr;
+  gap:18px;
+}
+.field.full,
+.form-status{
+  grid-column:auto;
+}
+.field input,
+.field textarea,
+.field select{
+  font-size:16px; /* prevents iOS zoom */
+  min-height:48px;
+}
+.field textarea{
+  min-height:120px;
+}
+
+/* Footer */
+.footer{
+  padding:
+    64px 0
+    calc(24px + var(--safe-bottom));
+}
+.footer-top{
+  grid-template-columns:1fr;
+  gap:34px;
+}
+.footer-brand{
+  grid-column:auto;
+}
+.footer-brand h2{
+  font-size:38px;
+}
+.footer-bottom{
+  flex-direction:column;
+  align-items:flex-start;
+  gap:10px;
+}
+.socials a{
+  width:44px;
+  height:44px;
+}
+
+/* Lightbox: touch-friendly */
+.lightbox{
+  padding:
+    calc(20px + var(--safe-top))
+    14px
+    calc(24px + var(--safe-bottom));
+}
+.lightbox img{
+  max-width:100%;
+  max-height:78svh;
+}
+.lightbox-close{
+  top:calc(12px + var(--safe-top));
+  right:calc(12px + var(--safe-right));
+  width:46px;
+  height:46px;
+}
+.lightbox-caption{
+  left:20px;
+  right:20px;
+  bottom:calc(14px + var(--safe-bottom));
+}
+
+/* Announcement: never cover the whole phone */
+.announcement{
+  left:12px;
+  right:12px;
+  bottom:calc(12px + var(--safe-bottom));
+  width:auto;
+  max-width:none;
+  padding:20px;
+}
+.announcement h3{
+  font-size:22px;
+}
+
+/* Premium effects should not interfere with touch */
+.cursor-glow,
+.hero-spotlight{
+  display:none !important;
+}
+@media (pointer:coarse){
+  .feature-card:hover,
+  .person:hover,
+  .gallery-item:hover,
+  .story-image:hover img,
+  .zoom-frame:hover img{
+    transform:none;
+  }
+  .btn:hover{
+    transform:none;
+  }
+}
+
+/* Small phones: 320–380px */
+@media(max-width:380px){
+  .container{
+    width:calc(100% - 28px);
+  }
+  .brand-symbol{
+    width:36px;
+    height:36px;
+  }
+  .brand-name strong{
+    font-size:16px;
+  }
+  .lang-switch button{
+    padding:7px 8px;
+    font-size:10px;
+  }
+  .hero h1{
+    font-size:clamp(39px,13vw,52px);
+  }
+  .stats{
+    grid-template-columns:1fr;
+  }
+  .stat{
+    border-right:0 !important;
+    border-bottom:1px solid var(--line-light);
+  }
+  .stat:last-child{
+    border-bottom:0;
+  }
+  .faculty-grid{
+    grid-template-columns:1fr;
+  }
+  .program{
+    grid-template-columns:28px minmax(0,1fr) 40px;
+  }
+  .program-arrow{
+    width:40px;
+    height:40px;
+  }
+}
+
+/* Landscape phones */
+@media(max-height:520px) and (orientation:landscape){
+  .hero-content{
+    padding-top:100px;
+    padding-bottom:55px;
+  }
+  .hero h1{
+    font-size:clamp(36px,9vw,60px);
+  }
+  .mobile-menu{
+    padding-top:78px;
+  }
+  .mobile-menu a{
+    font-size:26px;
+    padding:8px 0;
+  }
+}
+
+/* Reduced motion / low-power devices */
+@media(prefers-reduced-motion:reduce){
+  .hero-media img,
+  .ticker-track,
+  .particle,
+  .loader-mark,
+  .loader-mark img{
+    animation:none !important;
+  }
+}
+
+/* Ensure no accidental horizontal overflow from decorative elements */
+@media(max-width:800px){
+  .ornament,
+  .kbach{
+    max-width:120px;
+    max-height:120px;
+  }
+  .section-title,
+  .intro-copy,
+  .hero h1,
+  .program h3,
+  .event h3,
+  .footer-brand h2{
+    overflow-wrap:anywhere;
+    word-break:normal;
+  }
+}
+</style>
+
 </head>
 
 <body>
@@ -3995,6 +4532,90 @@ document.body.classList.add("page-ready");
     if(touch){
         document.body.classList.add("touch-device");
     }
+})();
+</script>
+
+
+<script id="mobile-optimization-script">
+/* ============================================================
+   MOBILE UX / PERFORMANCE HARDENING
+   ============================================================ */
+(function(){
+  const isTouch = window.matchMedia("(pointer:coarse)").matches;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Stop desktop-only cursor animation on phones. */
+  if(isTouch){
+    document.documentElement.classList.add("is-touch");
+    const cursorGlow = document.getElementById("cursorGlow");
+    if(cursorGlow) cursorGlow.remove();
+
+    /* Disable tilt transforms that can feel jumpy on touch. */
+    document.querySelectorAll(".person,.gallery-item,.feature-card,.depth-card").forEach(el=>{
+      el.style.transform = "";
+    });
+  }
+
+  /* Keep the mobile menu usable after orientation/resize changes. */
+  const menu = document.querySelector(".mobile-menu");
+  const menuButton = document.querySelector(".menu-btn");
+  if(menu && menuButton){
+    const syncMenu = () => {
+      if(window.innerWidth > 1100 && menu.classList.contains("open")){
+        menu.classList.remove("open");
+        document.body.classList.remove("is-locked");
+        menuButton.setAttribute("aria-expanded","false");
+      }
+    };
+    window.addEventListener("resize", syncMenu, {passive:true});
+    window.addEventListener("orientationchange", syncMenu, {passive:true});
+  }
+
+  /* Prevent iOS Safari from keeping a stale scroll position inside the open menu. */
+  document.querySelectorAll(".mobile-menu a").forEach(link=>{
+    link.addEventListener("click",()=>{
+      if(menu) menu.scrollTop = 0;
+    });
+  });
+
+  /* Add accessible expanded state to the hamburger. */
+  if(menuButton){
+    menuButton.setAttribute("aria-expanded", menu?.classList.contains("open") ? "true" : "false");
+    const observer = new MutationObserver(()=>{
+      menuButton.setAttribute("aria-expanded", menu?.classList.contains("open") ? "true" : "false");
+    });
+    if(menu) observer.observe(menu,{attributes:true,attributeFilter:["class"]});
+  }
+
+  /* Use passive touch scrolling everywhere possible. */
+  if("ontouchstart" in window){
+    document.documentElement.style.scrollBehavior = reduceMotion ? "auto" : "smooth";
+  }
+
+  /* Lazy-load iframes when supported to reduce mobile data usage. */
+  document.querySelectorAll("iframe").forEach(frame=>{
+    if(!frame.loading) frame.loading = "lazy";
+    frame.setAttribute("referrerpolicy","no-referrer-when-downgrade");
+  });
+
+  /* Keep autoplay/video behavior friendly to mobile data and battery. */
+  const video = document.querySelector(".video-wrap video");
+  if(video){
+    video.setAttribute("playsinline","");
+    video.setAttribute("webkit-playsinline","");
+    if(isTouch){
+      video.autoplay = false;
+      video.removeAttribute("autoplay");
+    }
+  }
+
+  /* Make every external image decode asynchronously. */
+  document.querySelectorAll("img").forEach(img=>{
+    img.decoding = "async";
+    if(!img.loading && !img.closest(".hero-media") && !img.closest(".loader-mark")){
+      img.loading = "lazy";
+    }
+  });
 })();
 </script>
 

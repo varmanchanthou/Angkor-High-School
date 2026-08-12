@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#11150f">
+<meta name="format-detection" content="telephone=no">
 <meta name="description" content="Angkor High School — Education, Character, Heritage and Future. A professional bilingual Khmer-English school website.">
 <title>Angkor High School | សាលាវិទ្យាល័យអង្គរ</title>
 
@@ -3139,6 +3140,396 @@ img,video,iframe{
 }
 </style>
 
+
+<style id="phone-premium-final">
+/* ============================================================
+   FINAL PHONE POLISH
+   Optimized for 320px–768px screens, portrait + landscape,
+   iOS Safari, Android Chrome, touch input and safe areas.
+   ============================================================ */
+
+:root{
+  --phone-gutter:clamp(14px,5vw,30px);
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-right:env(safe-area-inset-right,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-left:env(safe-area-inset-left,0px);
+}
+
+html{
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+
+body{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overflow-x:clip;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.container{
+  width:min(calc(100% - 2 * var(--phone-gutter)),var(--max));
+}
+
+/* Touch targets: comfortable without making the design bulky. */
+a,button{
+  -webkit-tap-highlight-color:transparent;
+}
+@media (pointer:coarse){
+  .btn,
+  .menu-btn,
+  .lang-switch button,
+  .socials a,
+  .lightbox-close,
+  .announcement-close,
+  .play-button,
+  .program-arrow{
+    min-width:44px;
+    min-height:44px;
+  }
+}
+
+/* Header: never let the logo + language + menu collide. */
+@media (max-width:700px){
+  .site-header{
+    padding:
+      max(10px,var(--safe-top))
+      0
+      10px;
+  }
+  .site-header.scrolled{
+    padding:
+      max(7px,var(--safe-top))
+      0
+      7px;
+  }
+  .nav{
+    gap:8px;
+  }
+  .brand{
+    gap:9px;
+    min-width:0;
+  }
+  .brand-symbol{
+    flex:0 0 40px;
+    width:40px;
+    height:40px;
+  }
+  .brand-name{
+    min-width:0;
+  }
+  .brand-name strong{
+    font-size:clamp(15px,4.4vw,18px);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .brand-name span{
+    font-size:8px;
+    letter-spacing:.11em;
+    white-space:nowrap;
+  }
+  .nav-actions{
+    gap:6px;
+  }
+  .lang-switch{
+    flex:0 0 auto;
+  }
+  .lang-switch button{
+    padding:7px 9px;
+    font-size:10px;
+  }
+  .menu-btn{
+    flex:0 0 44px;
+    width:44px;
+    height:44px;
+  }
+}
+
+/* Mobile menu: full-height, scrollable and easy to close/use. */
+@media (max-width:1100px){
+  .mobile-menu{
+    height:100dvh;
+    max-height:100dvh;
+    padding:
+      calc(92px + var(--safe-top))
+      max(var(--phone-gutter),var(--safe-right))
+      calc(28px + var(--safe-bottom))
+      max(var(--phone-gutter),var(--safe-left));
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  .mobile-menu a{
+    font-size:clamp(26px,8.8vw,42px);
+    line-height:1.12;
+    padding:13px 0;
+  }
+}
+
+/* Hero: keep the headline readable and buttons usable on narrow phones. */
+@media (max-width:700px){
+  .hero{
+    min-height:100svh;
+    min-height:100dvh;
+  }
+  .hero-content{
+    padding:
+      calc(112px + var(--safe-top))
+      0
+      calc(92px + var(--safe-bottom));
+  }
+  .hero h1{
+    max-width:100%;
+    font-size:clamp(40px,13.5vw,66px);
+    line-height:.97;
+    letter-spacing:-.045em;
+  }
+  .hero-description{
+    max-width:100%;
+    font-size:clamp(15px,4.2vw,18px);
+    line-height:1.55;
+  }
+  .hero-actions{
+    width:100%;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+  .hero-actions .btn{
+    width:100%;
+    min-height:52px;
+  }
+  .hero-scroll{
+    display:none;
+  }
+}
+
+/* Avoid cramped two-column blocks. */
+@media (max-width:600px){
+  .stats{
+    grid-template-columns:1fr 1fr;
+  }
+  .stat{
+    padding:24px 15px;
+  }
+  .stat-number{
+    font-size:clamp(36px,11vw,58px);
+  }
+  .stat-label{
+    font-size:11px;
+  }
+
+  .faculty-grid{
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .person-info{
+    padding:13px;
+  }
+  .person-info h3{
+    font-size:clamp(17px,5.2vw,21px);
+    line-height:1.15;
+  }
+
+  .heritage-point{
+    min-width:0;
+  }
+
+  .event{
+    grid-template-columns:64px minmax(0,1fr);
+    gap:12px;
+  }
+  .event-date strong{
+    font-size:28px;
+  }
+  .event h3{
+    font-size:clamp(18px,5.4vw,22px);
+  }
+
+  .contact-form{
+    gap:16px;
+  }
+
+  .footer-brand h2{
+    font-size:clamp(32px,9vw,42px);
+  }
+}
+
+/* 320–380px: deliberately conservative so nothing gets cut off. */
+@media (max-width:380px){
+  .container{
+    width:calc(100% - 28px);
+  }
+  .brand-symbol{
+    flex-basis:36px;
+    width:36px;
+    height:36px;
+  }
+  .brand-name strong{
+    font-size:15px;
+  }
+  .brand-name span{
+    display:none;
+  }
+  .lang-switch button{
+    padding:6px 7px;
+    font-size:9px;
+  }
+  .menu-btn{
+    flex-basis:42px;
+    width:42px;
+    height:42px;
+  }
+  .hero-content{
+    padding-bottom:76px;
+  }
+  .hero h1{
+    font-size:clamp(38px,13vw,52px);
+  }
+  .section{
+    padding:62px 0;
+  }
+  .section-title{
+    font-size:clamp(36px,12vw,54px);
+  }
+  .intro-copy{
+    font-size:clamp(26px,8.5vw,38px);
+  }
+  .story-card{
+    padding:26px 22px;
+  }
+  .program{
+    grid-template-columns:28px minmax(0,1fr) 40px;
+    gap:8px;
+  }
+  .program h3{
+    font-size:20px;
+  }
+  .program-arrow{
+    width:40px;
+    height:40px;
+  }
+  .faculty-grid{
+    gap:8px;
+  }
+  .person-info{
+    padding:11px;
+  }
+  .person-info h3{
+    font-size:17px;
+  }
+  .map-card{
+    height:62svh;
+    min-height:360px;
+  }
+  .map-overlay{
+    left:8px;
+    right:8px;
+    bottom:8px;
+    padding:12px;
+  }
+  .announcement{
+    left:8px;
+    right:8px;
+    bottom:calc(8px + var(--safe-bottom));
+    padding:18px;
+  }
+}
+
+/* Landscape phones: use the extra width instead of wasting vertical space. */
+@media (max-height:600px) and (orientation:landscape){
+  .hero-content{
+    padding-top:90px;
+    padding-bottom:54px;
+  }
+  .hero h1{
+    font-size:clamp(36px,8vw,60px);
+  }
+  .hero-description{
+    max-width:680px;
+    margin-bottom:18px;
+  }
+  .hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+  }
+  .hero-actions .btn{
+    width:auto;
+    min-width:170px;
+  }
+  .mobile-menu{
+    padding-top:76px;
+  }
+  .mobile-menu a{
+    font-size:28px;
+    padding:8px 0;
+  }
+}
+
+/* Prevent iOS form zoom and keep fields visually consistent. */
+@media (max-width:700px){
+  input,textarea,select{
+    font-size:16px !important;
+  }
+  textarea{
+    line-height:1.55;
+  }
+}
+
+/* Better keyboard focus on phones and desktops. */
+:focus-visible{
+  outline:2px solid var(--gold-2);
+  outline-offset:3px;
+}
+
+/* Do not run expensive hover effects on touch devices. */
+@media (hover:none), (pointer:coarse){
+  .feature-card:hover,
+  .person:hover,
+  .gallery-item:hover,
+  .zoom-frame:hover,
+  .story-image:hover img,
+  .zoom-frame:hover img,
+  .btn:hover{
+    transform:none;
+  }
+  .gallery-caption{
+    opacity:1;
+    transform:none;
+  }
+}
+
+/* Respect reduced motion and data-saving preferences. */
+@media (prefers-reduced-motion:reduce){
+  .grain,
+  .particle,
+  .hero-media img,
+  .loader-mark,
+  .loader-mark img,
+  .ticker-track,
+  .word-reveal > span{
+    animation:none !important;
+  }
+}
+@media (prefers-reduced-data:reduce){
+  .grain,
+  .particle-field,
+  .hero-grid{
+    display:none !important;
+  }
+}
+
+/* Safe-area footer padding for modern iPhones. */
+.footer{
+  padding-bottom:calc(30px + var(--safe-bottom));
+}
+</style>
+
 </head>
 
 <body>
@@ -4616,6 +5007,52 @@ document.body.classList.add("page-ready");
       img.loading = "lazy";
     }
   });
+})();
+</script>
+
+
+<script id="phone-final-hardening">
+/* Final mobile hardening: viewport, menu, keyboard and orientation safety. */
+(function(){
+  const root = document.documentElement;
+  const menu = document.getElementById("mobileMenu");
+  const menuButton = document.getElementById("menuBtn");
+
+  function setViewportUnit(){
+    root.style.setProperty("--app-vh", (window.innerHeight * 0.01) + "px");
+  }
+
+  setViewportUnit();
+  window.addEventListener("resize", setViewportUnit, {passive:true});
+  window.addEventListener("orientationchange", setViewportUnit, {passive:true});
+
+  if(window.visualViewport){
+    window.visualViewport.addEventListener("resize", setViewportUnit, {passive:true});
+  }
+
+  /* Close the menu after navigation so anchor links work naturally. */
+  if(menu){
+    menu.querySelectorAll("a").forEach(link=>{
+      link.addEventListener("click", ()=>{
+        menu.classList.remove("open");
+        document.body.classList.remove("is-locked");
+        if(menuButton){
+          menuButton.setAttribute("aria-expanded","false");
+          menuButton.setAttribute("aria-label","Open menu");
+        }
+      }, {passive:true});
+    });
+  }
+
+  /* If a phone rotates into a wide layout, never leave a hidden overlay open. */
+  function closeOnWide(){
+    if(window.innerWidth > 1100 && menu && menu.classList.contains("open")){
+      menu.classList.remove("open");
+      document.body.classList.remove("is-locked");
+      if(menuButton) menuButton.setAttribute("aria-expanded","false");
+    }
+  }
+  window.addEventListener("resize", closeOnWide, {passive:true});
 })();
 </script>
 
